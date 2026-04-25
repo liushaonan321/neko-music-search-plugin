@@ -1,27 +1,36 @@
-# N.E.K.O Music Request Plugin
+# N.E.K.O Music Search Plugin
 
-一个面向 N.E.K.O 的语音/文字点歌插件。它让角色在理解用户的点歌意图后，自动检索目标曲目，获取可播放音频地址，并把播放器推送到聊天窗口中。
+一个面向 N.E.K.O 的音乐搜索与聊天窗口播放插件。它可以让角色理解用户的文字或语音点歌意图，自动检索目标曲目，解析可播放音频地址，并把播放器推送到聊天窗口中。
 
 > 本项目仅用于个人学习、插件开发研究和本地自动化体验。请遵守相关平台服务条款、版权规则和当地法律法规，不要将本插件用于未授权的内容分发。
 
-## Features
+<details>
+<summary>English Introduction</summary>
+
+N.E.K.O Music Search Plugin is a local N.E.K.O plugin for music search and chat-window playback. It lets the character understand text or voice music requests, search for the requested track, resolve a playable audio URL, and push an embedded player to the chat window.
+
+This project is intended for personal learning, plugin development research, and local automation experiments only. Please respect platform terms, copyright rules, and applicable laws.
+
+</details>
+
+## 功能特性
 
 - 支持文字点歌和语音点歌触发。
 - 支持从 N.E.K.O 凭证配置中心读取登录凭证。
 - 提供本地 `config.json` 作为备用配置方式。
-- 会根据歌名和歌手信息选择更接近的搜索结果。
+- 根据歌名和歌手信息选择更接近的搜索结果。
 - 通过 `music_play_url` 消息把播放器推送到聊天窗口。
 - 支持插件重载时重新读取凭证。
 - 提供定时健康状态上报，便于在插件中心观察运行状态。
 
-## Requirements
+## 运行要求
 
 - 已安装并能运行 N.E.K.O。
 - N.E.K.O 插件 SDK 版本兼容 `plugin.toml` 中的声明。
-- 运行环境中需要有 `aiohttp` 和 `cryptography`，通常 N.E.K.O 自带运行环境已经包含。
+- 运行环境需要 `aiohttp` 和 `cryptography`；通常 N.E.K.O 自带运行环境已经包含。
 - 如需访问需要登录状态的音源，需要在 N.E.K.O 凭证配置中心或本地配置中准备有效凭证。
 
-## Installation
+## 安装方式
 
 1. 将本仓库目录复制到 N.E.K.O 用户插件目录：
 
@@ -38,8 +47,9 @@
    └─ config.example.json
    ```
 
-3. 推荐在 N.E.K.O 的凭证配置中心配置音乐服务登录凭证。  
-   如果需要临时使用本地配置，可复制 `config.example.json` 为 `config.json`，再填入自己的 Cookie。`config.json` 已被 `.gitignore` 忽略，请勿提交到公开仓库。
+3. 推荐在 N.E.K.O 的凭证配置中心配置音乐服务登录凭证。
+
+   如需临时使用本地配置，可复制 `config.example.json` 为 `config.json`，再填入自己的 Cookie。`config.json` 已被 `.gitignore` 忽略，请勿提交到公开仓库。
 
 4. 重启 N.E.K.O，或在插件中心重新加载插件。
 
@@ -51,7 +61,7 @@
    我想听海阔天空
    ```
 
-## Usage
+## 使用说明
 
 用户发出点歌请求后，N.E.K.O 的模型会根据 `plugin.toml` 和 `play_music` 的描述判断是否调用插件。插件会完成检索、选曲、音频地址解析和播放器推送，然后让角色给出简短反馈。
 
@@ -59,12 +69,21 @@
 
 - 插件中心是否显示插件已运行。
 - 日志中是否出现 `music_play_url` 推送记录。
-- 聊天窗口是否为最新前端资源，必要时重启 N.E.K.O。
+- 聊天窗口是否加载了最新前端资源，必要时重启 N.E.K.O。
 - 凭证是否过期或缺失。
 
-## Configuration
+<details>
+<summary>English Usage</summary>
 
-优先级如下：
+After the user sends a music request, N.E.K.O decides whether to call the plugin based on `plugin.toml` and the `play_music` entry description. The plugin searches for the track, selects the best candidate, resolves an audio URL, pushes a player event to the chat window, and returns a short assistant response.
+
+If no player appears in the chat window, check whether the plugin is running, whether `music_play_url` appears in the logs, whether the frontend resources are up to date, and whether the credential is valid.
+
+</details>
+
+## 配置说明
+
+凭证读取优先级：
 
 1. N.E.K.O 凭证配置中心。
 2. 插件目录下的 `config.json`。
@@ -78,16 +97,17 @@
 }
 ```
 
-## Documentation
+## 文档
 
 更详细的函数说明和工作流程请见 [docs/PLUGIN_WORKFLOW.md](docs/PLUGIN_WORKFLOW.md)。
 
-## Security Notes
+## 安全说明
 
 - 不要提交真实 Cookie、账号凭证或日志中的临时音频地址。
 - 不要公开分享个人账号凭证。
 - 本项目默认忽略 `config.json`、`plan.md` 和 Python 缓存文件。
+- 本项目不附带任何音频内容，播放器仅使用运行时解析得到的临时地址。
 
 ## License
 
-暂未指定开源许可证。发布前请根据你的实际分发意图补充 LICENSE。
+暂未指定开源许可证。正式发布前建议根据你的分发意图补充合适的 LICENSE。
