@@ -1,0 +1,93 @@
+# N.E.K.O Music Request Plugin
+
+一个面向 N.E.K.O 的语音/文字点歌插件。它让角色在理解用户的点歌意图后，自动检索目标曲目，获取可播放音频地址，并把播放器推送到聊天窗口中。
+
+> 本项目仅用于个人学习、插件开发研究和本地自动化体验。请遵守相关平台服务条款、版权规则和当地法律法规，不要将本插件用于未授权的内容分发。
+
+## Features
+
+- 支持文字点歌和语音点歌触发。
+- 支持从 N.E.K.O 凭证配置中心读取登录凭证。
+- 提供本地 `config.json` 作为备用配置方式。
+- 会根据歌名和歌手信息选择更接近的搜索结果。
+- 通过 `music_play_url` 消息把播放器推送到聊天窗口。
+- 支持插件重载时重新读取凭证。
+- 提供定时健康状态上报，便于在插件中心观察运行状态。
+
+## Requirements
+
+- 已安装并能运行 N.E.K.O。
+- N.E.K.O 插件 SDK 版本兼容 `plugin.toml` 中的声明。
+- 运行环境中需要有 `aiohttp` 和 `cryptography`，通常 N.E.K.O 自带运行环境已经包含。
+- 如需访问需要登录状态的音源，需要在 N.E.K.O 凭证配置中心或本地配置中准备有效凭证。
+
+## Installation
+
+1. 将本仓库目录复制到 N.E.K.O 用户插件目录：
+
+   ```text
+   C:\Users\<你的用户名>\Documents\N.E.K.O\plugins\netease_music
+   ```
+
+2. 确认目录结构类似：
+
+   ```text
+   netease_music/
+   ├─ __init__.py
+   ├─ plugin.toml
+   └─ config.example.json
+   ```
+
+3. 推荐在 N.E.K.O 的凭证配置中心配置音乐服务登录凭证。  
+   如果需要临时使用本地配置，可复制 `config.example.json` 为 `config.json`，再填入自己的 Cookie。`config.json` 已被 `.gitignore` 忽略，请勿提交到公开仓库。
+
+4. 重启 N.E.K.O，或在插件中心重新加载插件。
+
+5. 在聊天中尝试：
+
+   ```text
+   播放一首周杰伦的夜曲
+   来一首适合晚上听的歌
+   我想听海阔天空
+   ```
+
+## Usage
+
+用户发出点歌请求后，N.E.K.O 的模型会根据 `plugin.toml` 和 `play_music` 的描述判断是否调用插件。插件会完成检索、选曲、音频地址解析和播放器推送，然后让角色给出简短反馈。
+
+如果聊天窗口中没有出现播放器，请检查：
+
+- 插件中心是否显示插件已运行。
+- 日志中是否出现 `music_play_url` 推送记录。
+- 聊天窗口是否为最新前端资源，必要时重启 N.E.K.O。
+- 凭证是否过期或缺失。
+
+## Configuration
+
+优先级如下：
+
+1. N.E.K.O 凭证配置中心。
+2. 插件目录下的 `config.json`。
+3. 无凭证模式。
+
+`config.json` 示例：
+
+```json
+{
+  "cookie": "MUSIC_U=your_music_cookie; NMTID=your_optional_token"
+}
+```
+
+## Documentation
+
+更详细的函数说明和工作流程请见 [docs/PLUGIN_WORKFLOW.md](docs/PLUGIN_WORKFLOW.md)。
+
+## Security Notes
+
+- 不要提交真实 Cookie、账号凭证或日志中的临时音频地址。
+- 不要公开分享个人账号凭证。
+- 本项目默认忽略 `config.json`、`plan.md` 和 Python 缓存文件。
+
+## License
+
+暂未指定开源许可证。发布前请根据你的实际分发意图补充 LICENSE。

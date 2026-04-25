@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local credentials and private debugging notes
+config.json
+plan.md
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
