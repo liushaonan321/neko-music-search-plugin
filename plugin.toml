@@ -1,9 +1,9 @@
 [plugin]
 id = "netease_music"
 name = "网易云音乐"
-description = "在网易云音乐上搜索并播放歌曲。当用户说想听歌、点歌、播放某首歌时触发。"
-short_description = "Search and play songs from Netease Cloud Music. Triggered when user wants to listen to music or request a specific song."
-keywords = ["点歌", "播放", "听歌", "来一首", "放一首", "歌曲", "音乐", "play", "music", "song", "周杰伦", "夜曲", "ヘ一曲", "노래"]
+description = "搜索并播放用户指定的歌曲。当用户说出明确歌名并希望播放时触发；如果用户只提出风格、场景或泛化推荐，应先确认具体歌名。"
+short_description = "Search and play a specific requested song. Use only when the user provides a concrete song title."
+keywords = ["点歌", "播放", "听歌", "放一首", "歌曲", "音乐", "play", "music", "song", "海阔天空", "Beyond", "童话镇", "ヘ一曲", "노래"]
 version = "1.0.0"
 entry = "plugins.netease_music:NeteaseMusicPlugin"
 
