@@ -23,12 +23,19 @@ This project is intended for personal learning, plugin development research, and
 - 支持插件重载时重新读取凭证。
 - 提供定时健康状态上报，便于在插件中心观察运行状态。
 
+## 重要兼容性说明
+
+本仓库只包含 N.E.K.O 插件代码，不包含游戏本体的前端文件。插件后端会推送 `music_play_url` 消息，但“聊天窗口中出现可暂停/关闭的播放器”依赖 N.E.K.O 前端已经支持该消息类型。
+
+如果你的 N.E.K.O 前端没有对应兼容逻辑，插件仍可能完成搜索和地址解析，但聊天窗口播放器可能不会出现，或在语音点歌时缺少可见控制按钮。相关宿主前端要求见 [docs/FRONTEND_COMPATIBILITY.md](docs/FRONTEND_COMPATIBILITY.md)。
+
 ## 运行要求
 
 - 已安装并能运行 N.E.K.O。
 - N.E.K.O 插件 SDK 版本兼容 `plugin.toml` 中的声明。
 - 运行环境需要 `aiohttp` 和 `cryptography`；通常 N.E.K.O 自带运行环境已经包含。
 - 如需访问需要登录状态的音源，需要在 N.E.K.O 凭证配置中心或本地配置中准备有效凭证。
+- 如需聊天窗口播放器，需要 N.E.K.O 前端支持 `music_play_url` 播放器推送。
 
 ## 安装方式
 
@@ -51,9 +58,11 @@ This project is intended for personal learning, plugin development research, and
 
    如需临时使用本地配置，可复制 `config.example.json` 为 `config.json`，再填入自己的 Cookie。`config.json` 已被 `.gitignore` 忽略，请勿提交到公开仓库。
 
-4. 重启 N.E.K.O，或在插件中心重新加载插件。
+4. 确认你的 N.E.K.O 前端支持 `music_play_url` 播放器推送。若不支持，请参考 [前端兼容性说明](docs/FRONTEND_COMPATIBILITY.md) 进行适配。
 
-5. 在聊天中尝试：
+5. 重启 N.E.K.O，或在插件中心重新加载插件。
+
+6. 在聊天中尝试：
 
    ```text
    播放 Beyond 的海阔天空
@@ -104,6 +113,8 @@ If no player appears in the chat window, check whether the plugin is running, wh
 ## 文档
 
 更详细的函数说明和工作流程请见 [docs/PLUGIN_WORKFLOW.md](docs/PLUGIN_WORKFLOW.md)。
+
+前端播放器兼容性说明请见 [docs/FRONTEND_COMPATIBILITY.md](docs/FRONTEND_COMPATIBILITY.md)。
 
 ## 安全说明
 
